@@ -11,9 +11,6 @@ import * as apig from 'aws-cdk-lib/aws-apigatewayv2';
 interface BackendStackProps extends cdk.StackProps {
     vpc: ec2.Vpc;
     serviceName: string;
-    databaseEndpoint: string;
-    databaseSecretArn: string;
-    databaseSecurityGroup: ec2.SecurityGroup,
     ecrRepo: ecr.Repository;
     stagingName: string;
     ecsDesiredCount?: number;
@@ -42,7 +39,6 @@ export class BackendStack extends cdk.Stack {
         const albSecurityGroupName = `sg_${props.stagingName}_alb_${props.serviceName}`
         
         const ssmParameters = this.fetchSSMParameters(namespace);
-        const databaseSecret = secretsmanager.Secret.fromSecretCompleteArn( this, 'DatabaseSecret', props.databaseSecretArn );
         const imageTag = ssm.StringParameter.valueForStringParameter(this, `/${props.stagingName.toLocaleLowerCase()}/latest-tag/cness-${props.serviceName.toLocaleLowerCase()}-repo`);
 
         const ecsSecurityGroup = new ec2.SecurityGroup(this, backendSecurityGroupName, {
@@ -88,11 +84,6 @@ export class BackendStack extends cdk.Stack {
             container.addSecret(key, value);
         });
 
-        container.addEnvironment('DB_HOST', props.databaseEndpoint);
-        container.addSecret('DB_PASSWORD', ecs.Secret.fromSecretsManager(databaseSecret, 'password'));
-        container.addSecret('DB_USER', ecs.Secret.fromSecretsManager(databaseSecret, 'username'));
-        container.addSecret('DB_PORT', ecs.Secret.fromSecretsManager(databaseSecret, 'port'));
-        container.addSecret('DB_NAME', ecs.Secret.fromSecretsManager(databaseSecret, 'username'));
         container.addPortMappings({ containerPort: 5025 });
 
         // ECS Fargate Service with ALB
@@ -106,17 +97,6 @@ export class BackendStack extends cdk.Stack {
             assignPublicIp: false,
             enableExecuteCommand: true,
         });
-
-        const backendToDatabaseSecurityGroup = ec2.SecurityGroup.fromSecurityGroupId(
-            this,
-            `${props.stagingName}DatabaseSecurityGroup`,
-            props.databaseSecurityGroup.securityGroupId,
-        );
-
-        backendToDatabaseSecurityGroup.addIngressRule(
-            fargateService.service.connections.securityGroups[0],
-            ec2.Port.tcp(5432),
-        );
 
         const listener = fargateService.listener; // ALB Listener
         const targetGroup = fargateService.targetGroup; // Target Group
@@ -203,6 +183,7 @@ export class BackendStack extends cdk.Stack {
         'MAIL_PASS',
         'IMAGE_BASE_URL',
         'WEB_LINK',
+        'MONGO_URI',
         ];
 
         ssmParameterNames.forEach((paramName) => {
