@@ -1,0 +1,835 @@
+{
+ "Resources": {
+  "vpccnessmumbai3929F114": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/Resource"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "ap-south-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "CnessPublicSubnet_mumbai"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/Subnet"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTable7F21FC30": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/RouteTable"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTableAssociation26D500AE": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTable7F21FC30"
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/RouteTableAssociation"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1DefaultRouteC393F2B0": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "vpccnessmumbaiIGW1E53CD00"
+    },
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTable7F21FC30"
+    }
+   },
+   "DependsOn": [
+    "vpccnessmumbaiVPCGWF5B6B57B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/DefaultRoute"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1EIP5251E27B": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/EIP"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1EIP5251E27B",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1DefaultRouteC393F2B0",
+    "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTableAssociation26D500AE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/NATGateway"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "ap-south-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "CnessPublicSubnet_mumbai"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/Subnet"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTable13A8578A": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/RouteTable"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTableAssociationEFD412D7": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTable13A8578A"
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/RouteTableAssociation"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2DefaultRoute5EA63031": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "vpccnessmumbaiIGW1E53CD00"
+    },
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTable13A8578A"
+    }
+   },
+   "DependsOn": [
+    "vpccnessmumbaiVPCGWF5B6B57B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/DefaultRoute"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "ap-south-1c",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "CnessPublicSubnet_mumbai"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/Subnet"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTable61FA61E5": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/RouteTable"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTableAssociationD87C541E": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTable61FA61E5"
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/RouteTableAssociation"
+   }
+  },
+  "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3DefaultRouteF500B78D": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "vpccnessmumbaiIGW1E53CD00"
+    },
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTable61FA61E5"
+    }
+   },
+   "DependsOn": [
+    "vpccnessmumbaiVPCGWF5B6B57B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/DefaultRoute"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "ap-south-1a",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "CnessPrivateSubnet_mumbai"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/Subnet"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTable8DAAEF8B": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/RouteTable"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTableAssociation08582670": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTable8DAAEF8B"
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/RouteTableAssociation"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1DefaultRouteA46C0AC1": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+    },
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTable8DAAEF8B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/DefaultRoute"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "ap-south-1b",
+    "CidrBlock": "10.0.4.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "CnessPrivateSubnet_mumbai"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/Subnet"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTable6E42D1B9": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/RouteTable"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTableAssociationBEE47EEF": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTable6E42D1B9"
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/RouteTableAssociation"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2DefaultRoute3506643B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+    },
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTable6E42D1B9"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/DefaultRoute"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "ap-south-1c",
+    "CidrBlock": "10.0.5.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "CnessPrivateSubnet_mumbai"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/Subnet"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTable045EE544": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/RouteTable"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTableAssociationBF9E7E28": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTable045EE544"
+    },
+    "SubnetId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/RouteTableAssociation"
+   }
+  },
+  "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3DefaultRouteF8F33C8A": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+    },
+    "RouteTableId": {
+     "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTable045EE544"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/DefaultRoute"
+   }
+  },
+  "vpccnessmumbaiIGW1E53CD00": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "mumbai-NetworkStack/vpc_cness_mumbai"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/IGW"
+   }
+  },
+  "vpccnessmumbaiVPCGWF5B6B57B": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "vpccnessmumbaiIGW1E53CD00"
+    },
+    "VpcId": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/VPCGW"
+   }
+  },
+  "vpccnessmumbaiRestrictDefaultSecurityGroupCustomResourceA521564E": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "vpccnessmumbai3929F114",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "726030660275"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/vpc_cness_mumbai/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:ap-south-1:726030660275:security-group/",
+             {
+              "Fn::GetAtt": [
+               "vpccnessmumbai3929F114",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-726030660275-ap-south-1",
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "PrivateSubnetsParametermumbai402BAE9B": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Private Subnet IDs of mumbai",
+    "Name": "/mumbai/cness-network/subnets/private",
+    "Type": "String",
+    "Value": {
+     "Fn::Join": [
+      "",
+      [
+       {
+        "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB"
+       },
+       ",",
+       {
+        "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E"
+       },
+       ",",
+       {
+        "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/PrivateSubnetsParameter_mumbai/Resource"
+   }
+  },
+  "PublicSubnetsParametermumbai12415007": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Public Subnet IDs of mumbai",
+    "Name": "/mumbai/cness-network/subnets/public",
+    "Type": "String",
+    "Value": {
+     "Fn::Join": [
+      "",
+      [
+       {
+        "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+       },
+       ",",
+       {
+        "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51"
+       },
+       ",",
+       {
+        "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/PublicSubnetsParameter_mumbai/Resource"
+   }
+  },
+  "VpcIdParametermumbaiFC653967": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "VPC ID of mumbai",
+    "Name": "/mumbai/cness-network/vpc/id",
+    "Type": "String",
+    "Value": {
+     "Ref": "vpccnessmumbai3929F114"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/VpcIdParameter_mumbai/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/81WW2vbMBT+LfXjcLwlsNHmLTVjGLbGpCUPK2EcS0p6GlsSurhNg//7jm/J2sFeNoaedPSdiz5J/nQ8S6aX02R6AU92wvh+UmKRHG8dsH1M0I+jYLPkuNbs/hhV8Lx4sdE8ehfFkQT3BZx4gsOIWF9I4VIlt7jzBhwqGc0pTUIlXoXcHXQL5L4okRHKkJtvYPddUBP/IcNgTWv+lrJpNnG6les8jfuit10WrQ01YAkFlugO35Ucq9aaZXyw21LXpWL7YV6B7otkeim/gpfsIZo740Ucoa4/pW/CwVrcyYw8C86NsHYpUyOG3Q/7CYJFR4Tzm9O90eWQZxMMwTBYBEMkDBa9sno9tdZKeSfuoCjFGT9jC2sVw67AKbg1Pmd5O5y/vXiQ8j8X6hZKG8CZ/x2NcJgEQiMcJoHQ6GWZSScM6WcUVd8Dh9nCURN/qIR0TWxt1TZ1g3KXg6HuSnkkOj3aN7803C5qDaUfES4sM6hfncJ/z+z2e+LeNPFKWOUNE/fk8dap6gS0Ta17fQbgjT83qkYuzDXQ+dODJRz97exo/TZn6Z32dGBScZE82vf17GNylXy4eLSIE+Olw0okq378CXG5aWo6CQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-NetworkStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "VpcIdOutput": {
+   "Description": "The VPC ID of mumbai",
+   "Value": {
+    "Ref": "vpccnessmumbai3929F114"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbai3929F1140D320A94": {
+   "Value": {
+    "Ref": "vpccnessmumbai3929F114"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbai3929F1140D320A94"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C7371CCFBC7": {
+   "Value": {
+    "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C7371CCFBC7"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D513D163589": {
+   "Value": {
+    "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D513D163589"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26CDD09F07": {
+   "Value": {
+    "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26CDD09F07"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FBC9E9E51C": {
+   "Value": {
+    "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FBC9E9E51C"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E2A94F48E": {
+   "Value": {
+    "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E2A94F48E"
+   }
+  },
+  "ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B8489824659E5B4": {
+   "Value": {
+    "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982"
+   },
+   "Export": {
+    "Name": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B8489824659E5B4"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

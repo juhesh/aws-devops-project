@@ -1,0 +1,268 @@
+{
+ "Resources": {
+  "ParameterSERVERPORT11B9850A": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable SERVER_PORT for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/SERVER_PORT",
+    "Type": "String",
+    "Value": "5025"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterSERVER_PORT/Resource"
+   }
+  },
+  "ParameterSECRETKEY80FB5EB1": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable SECRET_KEY for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/SECRET_KEY",
+    "Type": "String",
+    "Value": "d9g/yyOslGUuqFLQxa6bWhao9dkRkgPVD7VtVNE8"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterSECRET_KEY/Resource"
+   }
+  },
+  "ParameterSERVERMODEF4674A29": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable SERVER_MODE for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/SERVER_MODE",
+    "Type": "String",
+    "Value": "UAT"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterSERVER_MODE/Resource"
+   }
+  },
+  "ParameterECYALGOD4300A61": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable ECY_ALGO for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/ECY_ALGO",
+    "Type": "String",
+    "Value": "aes-256-cbc"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_ALGO/Resource"
+   }
+  },
+  "ParameterECYKEY7496B45F": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable ECY_KEY for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/ECY_KEY",
+    "Type": "String",
+    "Value": "bf3c199c2470cb477d907b1e0917c17b"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_KEY/Resource"
+   }
+  },
+  "ParameterECYIV1366F1F7": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable ECY_IV for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/ECY_IV",
+    "Type": "String",
+    "Value": "5183666c72eec9e4"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_IV/Resource"
+   }
+  },
+  "ParameterAWSACCESSKEYIDACCBFA65": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_ACCESS_KEY_ID for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID",
+    "Type": "String",
+    "Value": "AKIAQ4NXPXUJENE2K3MG"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID/Resource"
+   }
+  },
+  "ParameterAWSREGION6A342405": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_REGION for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_REGION",
+    "Type": "String",
+    "Value": "us-east-1"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION/Resource"
+   }
+  },
+  "ParameterIMAGEBASEURLF52EDD57": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable IMAGE_BASE_URL for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/IMAGE_BASE_URL",
+    "Type": "String",
+    "Value": "https://uat.cness.io/file/"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterIMAGE_BASE_URL/Resource"
+   }
+  },
+  "ParameterMAILPASS9098B159": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable MAIL_PASS for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/MAIL_PASS",
+    "Type": "String",
+    "Value": "rxer smor kttq jhxr"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterMAIL_PASS/Resource"
+   }
+  },
+  "ParameterWEBLINK24853774": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable WEB_LINK for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/WEB_LINK",
+    "Type": "String",
+    "Value": "https://uat.cness.io/"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterWEB_LINK/Resource"
+   }
+  },
+  "ParameterAWSBUCKETNAME432CECFB": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_BUCKET_NAME for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_BUCKET_NAME",
+    "Type": "String",
+    "Value": "cness-io-uat"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME/Resource"
+   }
+  },
+  "ParameterAWSBUCKETNAMENEWF2C45057": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_BUCKET_NAME_NEW for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_BUCKET_NAME_NEW",
+    "Type": "String",
+    "Value": "cness-io-uat"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME_NEW/Resource"
+   }
+  },
+  "ParameterAWSREGIONNEW7F2E87EC": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_REGION_NEW for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_REGION_NEW",
+    "Type": "String",
+    "Value": "us-east-1"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION_NEW/Resource"
+   }
+  },
+  "ParameterAWSACCESSKEYIDNEW45E12A01": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_ACCESS_KEY_ID_NEW for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID_NEW",
+    "Type": "String",
+    "Value": "AKIAQ4NXPXUJENE2K3MG"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID_NEW/Resource"
+   }
+  },
+  "ParameterAWSSECRETACCESSKEYNEWE3C0148D": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_SECRET_ACCESS_KEY_NEW for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY_NEW",
+    "Type": "String",
+    "Value": "d9g/yyOslGUuqFLQxa6bWhao9dkRkgPVD7VtVNE8"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY_NEW/Resource"
+   }
+  },
+  "ParameterAWSSECRETACCESSKEY037CEB14": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable AWS_SECRET_ACCESS_KEY for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY",
+    "Type": "String",
+    "Value": "d9g/yyOslGUuqFLQxa6bWhao9dkRkgPVD7VtVNE8"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY/Resource"
+   }
+  },
+  "ParameterMAILUSERA79503BC": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Description": "Environment variable MAIL_USER for Scratch",
+    "Name": "/mumbai/cness-env/Scratch/MAIL_USER",
+    "Type": "String",
+    "Value": "jaydiptestmail@gmail.com"
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/ParameterMAIL_USER/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zPSM7Qw1DNUTCwv1k1OydbNyUzSqw4uSUzO1gEKxRcX54K4RZl56QGJRYm5qSWpRdHVSgUwth+QUrJS0lLSUSoGqwpLzCmFiaSkFicXZRaUZObngUVqdUZ1juoc1TkMdcbqOKflwUuIWhDPv7SkoLSkVicvPyVVL6tYv8zIVM9Sz0AxqzgzU7eoNK8kMzdVLwhCAwAVUBdfhgQAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-EnvToSSMStack-Scratch/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "SSMUploadStatus": {
+   "Value": "Successfully uploaded environment variables to SSM under namespace /mumbai/cness-env/Scratch/"
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

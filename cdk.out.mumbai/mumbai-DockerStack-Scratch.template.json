@@ -1,0 +1,130 @@
+{
+ "Resources": {
+  "ScratchRepository27EB7B04": {
+   "Type": "AWS::ECR::Repository",
+   "Properties": {
+    "RepositoryName": "mumbai-cness-scratch-repo"
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "mumbai-DockerStack-Scratch/ScratchRepository/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zPSM7Qw1DNUTCwv1k1OydbNyUzSqw4uSUzO1gEKxacmF+lVB6UW5BdnluQXVUZXKxXBOX6JualKVkpaSrWxOs5peQhVtSCuf2lJQWlJrU5efkqqXlaxfpmRqZ6lnoFiVnFmpm5RaV5JZm6qXhCEBgAXC8N3hQAAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "mumbai-DockerStack-Scratch/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ScratchRepositoryUri": {
+   "Description": "The URI of the ECR repository for the Scratch backend service",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      {
+       "Fn::Select": [
+        4,
+        {
+         "Fn::Split": [
+          ":",
+          {
+           "Fn::GetAtt": [
+            "ScratchRepository27EB7B04",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      ".dkr.ecr.",
+      {
+       "Fn::Select": [
+        3,
+        {
+         "Fn::Split": [
+          ":",
+          {
+           "Fn::GetAtt": [
+            "ScratchRepository27EB7B04",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      ".",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ScratchRepository27EB7B04"
+      }
+     ]
+    ]
+   }
+  },
+  "ExportsOutputFnGetAttScratchRepository27EB7B04Arn6D589187": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ScratchRepository27EB7B04",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "mumbai-DockerStack-Scratch:ExportsOutputFnGetAttScratchRepository27EB7B04Arn6D589187"
+   }
+  },
+  "ExportsOutputRefScratchRepository27EB7B04AC4C0031": {
+   "Value": {
+    "Ref": "ScratchRepository27EB7B04"
+   },
+   "Export": {
+    "Name": "mumbai-DockerStack-Scratch:ExportsOutputRefScratchRepository27EB7B04AC4C0031"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

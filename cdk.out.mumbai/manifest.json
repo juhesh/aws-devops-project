@@ -1,0 +1,2168 @@
+{
+  "version": "39.0.0",
+  "artifacts": {
+    "mumbai-NetworkStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "mumbai-NetworkStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "mumbai-NetworkStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://726030660275/ap-south-1",
+      "properties": {
+        "templateFile": "mumbai-NetworkStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-deploy-role-726030660275-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-cfn-exec-role-726030660275-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-726030660275-ap-south-1/8a89d352461dc84e533891b4961846b8df5d2afbe310d4f0d70f8e4fe5d19fbb.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "mumbai-NetworkStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-lookup-role-726030660275-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "mumbai-NetworkStack.assets"
+      ],
+      "metadata": {
+        "/mumbai-NetworkStack/vpc_cness_mumbai": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "maxAzs": "*",
+              "natGateways": "*",
+              "subnetConfiguration": [
+                {
+                  "name": "*",
+                  "subnetType": "Public",
+                  "cidrMask": "*"
+                },
+                {
+                  "name": "*",
+                  "subnetType": "Private",
+                  "cidrMask": "*"
+                }
+              ]
+            }
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbai3929F114"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addNatGateway": [
+                "*"
+              ]
+            }
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTable7F21FC30"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTableAssociation26D500AE"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1DefaultRouteC393F2B0"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/EIP": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1EIP5251E27B"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/NATGateway": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTable13A8578A"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTableAssociationEFD412D7"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2DefaultRoute5EA63031"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTable61FA61E5"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTableAssociationD87C541E"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3DefaultRouteF500B78D"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTable8DAAEF8B"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTableAssociation08582670"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1DefaultRouteA46C0AC1"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTable6E42D1B9"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTableAssociationBEE47EEF"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2DefaultRoute3506643B"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": false,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTable045EE544"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTableAssociationBF9E7E28"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3DefaultRouteF8F33C8A"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiIGW1E53CD00"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiVPCGWF5B6B57B"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/RestrictDefaultSecurityGroupCustomResource": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/mumbai-NetworkStack/vpc_cness_mumbai/RestrictDefaultSecurityGroupCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "vpccnessmumbaiRestrictDefaultSecurityGroupCustomResourceA521564E"
+          }
+        ],
+        "/mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
+          }
+        ],
+        "/mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+          }
+        ],
+        "/mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E"
+          }
+        ],
+        "/mumbai-NetworkStack/PrivateSubnetsParameter_mumbai": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-NetworkStack/PrivateSubnetsParameter_mumbai/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PrivateSubnetsParametermumbai402BAE9B"
+          }
+        ],
+        "/mumbai-NetworkStack/PublicSubnetsParameter_mumbai": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-NetworkStack/PublicSubnetsParameter_mumbai/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PublicSubnetsParametermumbai12415007"
+          }
+        ],
+        "/mumbai-NetworkStack/VpcIdParameter_mumbai": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-NetworkStack/VpcIdParameter_mumbai/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcIdParametermumbaiFC653967"
+          }
+        ],
+        "/mumbai-NetworkStack/VpcIdOutput": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcIdOutput"
+          }
+        ],
+        "/mumbai-NetworkStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbai3929F114\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbai3929F1140D320A94"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C7371CCFBC7"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D513D163589"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26CDD09F07"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FBC9E9E51C"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E2A94F48E"
+          }
+        ],
+        "/mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B8489824659E5B4"
+          }
+        ],
+        "/mumbai-NetworkStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/mumbai-NetworkStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "mumbai-NetworkStack"
+    },
+    "mumbai-DockerStack-Scratch.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "mumbai-DockerStack-Scratch.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "mumbai-DockerStack-Scratch": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://726030660275/ap-south-1",
+      "properties": {
+        "templateFile": "mumbai-DockerStack-Scratch.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-deploy-role-726030660275-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-cfn-exec-role-726030660275-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-726030660275-ap-south-1/2391dd74a04fe9dcd43111da24b142a201c733a0be74a2d690ec7d5ae09de72e.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "mumbai-DockerStack-Scratch.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-lookup-role-726030660275-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "mumbai-DockerStack-Scratch.assets"
+      ],
+      "metadata": {
+        "/mumbai-DockerStack-Scratch/ScratchRepository": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "repositoryName": "*"
+            }
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/ScratchRepository/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ScratchRepository27EB7B04"
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/ScratchRepositoryUri": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ScratchRepositoryUri"
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/Exports/Output{\"Fn::GetAtt\":[\"ScratchRepository27EB7B04\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttScratchRepository27EB7B04Arn6D589187"
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/Exports/Output{\"Ref\":\"ScratchRepository27EB7B04\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefScratchRepository27EB7B04AC4C0031"
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/mumbai-DockerStack-Scratch/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "mumbai-DockerStack-Scratch"
+    },
+    "mumbai-EnvToSSMStack-Scratch.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "mumbai-EnvToSSMStack-Scratch.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "mumbai-EnvToSSMStack-Scratch": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://726030660275/ap-south-1",
+      "properties": {
+        "templateFile": "mumbai-EnvToSSMStack-Scratch.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-deploy-role-726030660275-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-cfn-exec-role-726030660275-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-726030660275-ap-south-1/9bdbf37b5e48dbce93adb181602f93a3b0a4acc825332b83ed69d890b63b33e3.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "mumbai-EnvToSSMStack-Scratch.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-lookup-role-726030660275-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "mumbai-EnvToSSMStack-Scratch.assets"
+      ],
+      "metadata": {
+        "/mumbai-EnvToSSMStack-Scratch/ParameterSERVER_PORT": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterSERVER_PORT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterSERVERPORT11B9850A"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterSECRET_KEY": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterSECRET_KEY/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterSECRETKEY80FB5EB1"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterSERVER_MODE": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterSERVER_MODE/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterSERVERMODEF4674A29"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterECY_ALGO": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterECY_ALGO/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterECYALGOD4300A61"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterECY_KEY": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterECY_KEY/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterECYKEY7496B45F"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterECY_IV": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterECY_IV/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterECYIV1366F1F7"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSACCESSKEYIDACCBFA65"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSREGION6A342405"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterIMAGE_BASE_URL": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterIMAGE_BASE_URL/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterIMAGEBASEURLF52EDD57"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterMAIL_PASS": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterMAIL_PASS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterMAILPASS9098B159"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterWEB_LINK": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterWEB_LINK/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterWEBLINK24853774"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSBUCKETNAME432CECFB"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME_NEW": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME_NEW/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSBUCKETNAMENEWF2C45057"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION_NEW": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION_NEW/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSREGIONNEW7F2E87EC"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID_NEW": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID_NEW/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSACCESSKEYIDNEW45E12A01"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY_NEW": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY_NEW/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSSECRETACCESSKEYNEWE3C0148D"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterAWSSECRETACCESSKEY037CEB14"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterMAIL_USER": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parameterName": "*",
+              "stringValue": "*",
+              "description": "*"
+            }
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/ParameterMAIL_USER/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ParameterMAILUSERA79503BC"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/SSMUploadStatus": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMUploadStatus"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/mumbai-EnvToSSMStack-Scratch/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "mumbai-EnvToSSMStack-Scratch"
+    },
+    "mumbai-BackendStack-Scratch.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "mumbai-BackendStack-Scratch.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "mumbai-BackendStack-Scratch": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://726030660275/ap-south-1",
+      "properties": {
+        "templateFile": "mumbai-BackendStack-Scratch.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-deploy-role-726030660275-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-cfn-exec-role-726030660275-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-726030660275-ap-south-1/86b64f7438038a8c65a97a62b994f4db9007271b7bf65e0a902f26e137f7343d.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "mumbai-BackendStack-Scratch.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-lookup-role-726030660275-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "mumbai-NetworkStack",
+        "mumbai-DockerStack-Scratch",
+        "mumbai-BackendStack-Scratch.assets"
+      ],
+      "metadata": {
+        "/mumbai-BackendStack-Scratch/SSM_SERVER_PORT.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMSERVERPORTParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_SECRET_KEY.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMSECRETKEYParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_ECY_ALGO.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMECYALGOParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_ECY_KEY.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMECYKEYParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_ECY_IV.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMECYIVParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_BUCKET_NAME.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSBUCKETNAMEParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_BUCKET_NAME_NEW.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSBUCKETNAMENEWParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_REGION_NEW.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSREGIONNEWParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_ACCESS_KEY_ID_NEW.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSACCESSKEYIDNEWParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_SECRET_ACCESS_KEY_NEW.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSSECRETACCESSKEYNEWParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_ACCESS_KEY_ID.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSACCESSKEYIDParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_AWS_SECRET_ACCESS_KEY.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMAWSSECRETACCESSKEYParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_MAIL_USER.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMMAILUSERParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_MAIL_PASS.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMMAILPASSParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_IMAGE_BASE_URL.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMIMAGEBASEURLParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SSM_WEB_LINK.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SSMWEBLINKParameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SsmParameterValuemumbailatesttagcnessscratchrepoC96584B6F00A464EAD1953AFF4B05118Parameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/sg_mumbai_backend_Scratch": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "securityGroupName": "*",
+              "vpc": "*",
+              "allowAllOutbound": true,
+              "description": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                "*",
+                {},
+                "*",
+                false
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/sg_mumbai_backend_Scratch/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "sgmumbaibackendScratchA2AF4AD3"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/sg_mumbai_backend_Scratch/from mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceLBSecurityGroup62F3461B:5025": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "sgmumbaibackendScratchfrommumbaiBackendStackScratchmumbaiCnessScratchBackendServiceLBSecurityGroup62F3461B5025C5EF380C"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/sg_mumbai_alb_Scratch": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "securityGroupName": "*",
+              "description": "*",
+              "vpc": "*",
+              "allowAllOutbound": true
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*"
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/sg_mumbai_alb_Scratch/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "sgmumbaialbScratchEEFBE2CC"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Cluster": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*",
+              "clusterName": "*"
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Cluster/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendCluster23464884"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "assumedBy": {
+                "principalAccount": "*",
+                "assumeRoleAction": "*"
+              }
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/ImportTaskRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackendTaskDefTaskRoleBA953A3B"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/DefaultPolicy": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackendTaskDefTaskRoleDefaultPolicy2C657A56"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackendTaskDef6ECE986E"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/mumbai_BackendContainer_Scratch/LogGroup": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "retention": "*"
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/mumbai_BackendContainer_Scratch/LogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackendTaskDefmumbaiBackendContainerScratchLogGroupEAC95374"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "assumedBy": {
+                "principalAccount": "*",
+                "assumeRoleAction": "*"
+              },
+              "roleName": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/ImportExecutionRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackendTaskDefExecutionRoleC5A001DB"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/DefaultPolicy": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackendTaskDefExecutionRoleDefaultPolicyAA625660"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SsmParameterValuemumbaicnessenvScratchAWSBUCKETNAMEC96584B6F00A464EAD1953AFF4B05118Parameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SsmParameterValuemumbaicnessenvScratchAWSACCESSKEYIDC96584B6F00A464EAD1953AFF4B05118Parameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SsmParameterValuemumbaicnessenvScratchAWSSECRETACCESSKEYC96584B6F00A464EAD1953AFF4B05118Parameter"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLB0F74016E"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/SecurityGroup": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*",
+              "description": "*",
+              "allowAllOutbound": false
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*",
+                false
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*",
+                false
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addEgressRule": [
+                "*",
+                {},
+                "*",
+                true
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLBSecurityGroupC620BA21"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/SecurityGroup/to mumbaiBackendStackScratchsgmumbaibackendScratch5FB4B329:5025": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLBSecurityGrouptomumbaiBackendStackScratchsgmumbaibackendScratch5FB4B329502599EF5B61"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLBPublicListener7EA5FD3C"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener/ECSGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLBPublicListenerECSGroupD984C5B8"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicRedirectListener": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicRedirectListener/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLBPublicRedirectListener890D32C5"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LoadBalancerDNS": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceLoadBalancerDNS08EDEDC4"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/ServiceURL": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceServiceURL3C39B293"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendService124F2C1E"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/ScalingRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "serviceNamespace": "ecs",
+              "scalableDimension": "*",
+              "resourceId": "*",
+              "role": "*",
+              "minCapacity": "*",
+              "maxCapacity": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "scaleToTrackMetric": [
+                "*",
+                {
+                  "predefinedMetric": "ALBRequestCountPerTarget",
+                  "resourceLabel": "*",
+                  "targetValue": "*",
+                  "policyName": "*",
+                  "disableScaleIn": "*",
+                  "scaleInCooldown": "*"
+                }
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "scaleToTrackMetric": [
+                "*",
+                {
+                  "predefinedMetric": "*",
+                  "policyName": "*",
+                  "disableScaleIn": "*",
+                  "targetValue": "*",
+                  "scaleInCooldown": "*"
+                }
+              ]
+            }
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceTaskCountTargetD5A6F1CF"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/RequestScaling/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceTaskCountTargetRequestScaling8580DF40"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/CpuScaling/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiCnessScratchBackendServiceTaskCountTargetCpuScaling5E66948E"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/mumbaiBackendALBURL": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "mumbaiBackendALBURL"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/ClusterName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ClusterName"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/mumbai-BackendStack-Scratch/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "mumbai-BackendStack-Scratch"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

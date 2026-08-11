@@ -1,0 +1,4105 @@
+{
+  "version": "tree-0.1",
+  "tree": {
+    "id": "App",
+    "path": "",
+    "children": {
+      "mumbai-NetworkStack": {
+        "id": "mumbai-NetworkStack",
+        "path": "mumbai-NetworkStack",
+        "children": {
+          "vpc_cness_mumbai": {
+            "id": "vpc_cness_mumbai",
+            "path": "mumbai-NetworkStack/vpc_cness_mumbai",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::EC2::VPC",
+                  "aws:cdk:cloudformation:props": {
+                    "cidrBlock": "10.0.0.0/16",
+                    "enableDnsHostnames": true,
+                    "enableDnsSupport": true,
+                    "instanceTenancy": "default",
+                    "tags": [
+                      {
+                        "key": "Name",
+                        "value": "mumbai-NetworkStack/vpc_cness_mumbai"
+                      }
+                    ]
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.CfnVPC",
+                  "version": "2.181.1"
+                }
+              },
+              "CnessPublicSubnet_mumbaiSubnet1": {
+                "id": "CnessPublicSubnet_mumbaiSubnet1",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1",
+                "children": {
+                  "Subnet": {
+                    "id": "Subnet",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/Subnet",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Subnet",
+                      "aws:cdk:cloudformation:props": {
+                        "availabilityZone": "ap-south-1a",
+                        "cidrBlock": "10.0.0.0/24",
+                        "mapPublicIpOnLaunch": true,
+                        "tags": [
+                          {
+                            "key": "aws-cdk:subnet-name",
+                            "value": "CnessPublicSubnet_mumbai"
+                          },
+                          {
+                            "key": "aws-cdk:subnet-type",
+                            "value": "Public"
+                          },
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnet",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "Acl": {
+                    "id": "Acl",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/Acl",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": []
+                    }
+                  },
+                  "RouteTable": {
+                    "id": "RouteTable",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/RouteTable",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::RouteTable",
+                      "aws:cdk:cloudformation:props": {
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRouteTable",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "RouteTableAssociation": {
+                    "id": "RouteTableAssociation",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/RouteTableAssociation",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::SubnetRouteTableAssociation",
+                      "aws:cdk:cloudformation:props": {
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTable7F21FC30"
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnetRouteTableAssociation",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultRoute": {
+                    "id": "DefaultRoute",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/DefaultRoute",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Route",
+                      "aws:cdk:cloudformation:props": {
+                        "destinationCidrBlock": "0.0.0.0/0",
+                        "gatewayId": {
+                          "Ref": "vpccnessmumbaiIGW1E53CD00"
+                        },
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1RouteTable7F21FC30"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRoute",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "EIP": {
+                    "id": "EIP",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/EIP",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::EIP",
+                      "aws:cdk:cloudformation:props": {
+                        "domain": "vpc",
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+                          }
+                        ]
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnEIP",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "NATGateway": {
+                    "id": "NATGateway",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1/NATGateway",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::NatGateway",
+                      "aws:cdk:cloudformation:props": {
+                        "allocationId": {
+                          "Fn::GetAtt": [
+                            "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1EIP5251E27B",
+                            "AllocationId"
+                          ]
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+                        },
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet1"
+                          }
+                        ]
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnNatGateway",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.PublicSubnet",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": true,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": true,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {},
+                    {
+                      "addNatGateway": [
+                        "*"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "CnessPublicSubnet_mumbaiSubnet2": {
+                "id": "CnessPublicSubnet_mumbaiSubnet2",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2",
+                "children": {
+                  "Subnet": {
+                    "id": "Subnet",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/Subnet",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Subnet",
+                      "aws:cdk:cloudformation:props": {
+                        "availabilityZone": "ap-south-1b",
+                        "cidrBlock": "10.0.1.0/24",
+                        "mapPublicIpOnLaunch": true,
+                        "tags": [
+                          {
+                            "key": "aws-cdk:subnet-name",
+                            "value": "CnessPublicSubnet_mumbai"
+                          },
+                          {
+                            "key": "aws-cdk:subnet-type",
+                            "value": "Public"
+                          },
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnet",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "Acl": {
+                    "id": "Acl",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/Acl",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": []
+                    }
+                  },
+                  "RouteTable": {
+                    "id": "RouteTable",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/RouteTable",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::RouteTable",
+                      "aws:cdk:cloudformation:props": {
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRouteTable",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "RouteTableAssociation": {
+                    "id": "RouteTableAssociation",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/RouteTableAssociation",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::SubnetRouteTableAssociation",
+                      "aws:cdk:cloudformation:props": {
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTable13A8578A"
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnetRouteTableAssociation",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultRoute": {
+                    "id": "DefaultRoute",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet2/DefaultRoute",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Route",
+                      "aws:cdk:cloudformation:props": {
+                        "destinationCidrBlock": "0.0.0.0/0",
+                        "gatewayId": {
+                          "Ref": "vpccnessmumbaiIGW1E53CD00"
+                        },
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2RouteTable13A8578A"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRoute",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.PublicSubnet",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": true,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": true,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "CnessPublicSubnet_mumbaiSubnet3": {
+                "id": "CnessPublicSubnet_mumbaiSubnet3",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3",
+                "children": {
+                  "Subnet": {
+                    "id": "Subnet",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/Subnet",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Subnet",
+                      "aws:cdk:cloudformation:props": {
+                        "availabilityZone": "ap-south-1c",
+                        "cidrBlock": "10.0.2.0/24",
+                        "mapPublicIpOnLaunch": true,
+                        "tags": [
+                          {
+                            "key": "aws-cdk:subnet-name",
+                            "value": "CnessPublicSubnet_mumbai"
+                          },
+                          {
+                            "key": "aws-cdk:subnet-type",
+                            "value": "Public"
+                          },
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnet",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "Acl": {
+                    "id": "Acl",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/Acl",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": []
+                    }
+                  },
+                  "RouteTable": {
+                    "id": "RouteTable",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/RouteTable",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::RouteTable",
+                      "aws:cdk:cloudformation:props": {
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRouteTable",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "RouteTableAssociation": {
+                    "id": "RouteTableAssociation",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/RouteTableAssociation",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::SubnetRouteTableAssociation",
+                      "aws:cdk:cloudformation:props": {
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTable61FA61E5"
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnetRouteTableAssociation",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultRoute": {
+                    "id": "DefaultRoute",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPublicSubnet_mumbaiSubnet3/DefaultRoute",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Route",
+                      "aws:cdk:cloudformation:props": {
+                        "destinationCidrBlock": "0.0.0.0/0",
+                        "gatewayId": {
+                          "Ref": "vpccnessmumbaiIGW1E53CD00"
+                        },
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3RouteTable61FA61E5"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRoute",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.PublicSubnet",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": true,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": true,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "CnessPrivateSubnet_mumbaiSubnet1": {
+                "id": "CnessPrivateSubnet_mumbaiSubnet1",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1",
+                "children": {
+                  "Subnet": {
+                    "id": "Subnet",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/Subnet",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Subnet",
+                      "aws:cdk:cloudformation:props": {
+                        "availabilityZone": "ap-south-1a",
+                        "cidrBlock": "10.0.3.0/24",
+                        "mapPublicIpOnLaunch": false,
+                        "tags": [
+                          {
+                            "key": "aws-cdk:subnet-name",
+                            "value": "CnessPrivateSubnet_mumbai"
+                          },
+                          {
+                            "key": "aws-cdk:subnet-type",
+                            "value": "Private"
+                          },
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnet",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "Acl": {
+                    "id": "Acl",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/Acl",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": []
+                    }
+                  },
+                  "RouteTable": {
+                    "id": "RouteTable",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/RouteTable",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::RouteTable",
+                      "aws:cdk:cloudformation:props": {
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRouteTable",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "RouteTableAssociation": {
+                    "id": "RouteTableAssociation",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/RouteTableAssociation",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::SubnetRouteTableAssociation",
+                      "aws:cdk:cloudformation:props": {
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTable8DAAEF8B"
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnetRouteTableAssociation",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultRoute": {
+                    "id": "DefaultRoute",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet1/DefaultRoute",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Route",
+                      "aws:cdk:cloudformation:props": {
+                        "destinationCidrBlock": "0.0.0.0/0",
+                        "natGatewayId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+                        },
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1RouteTable8DAAEF8B"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRoute",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.PrivateSubnet",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": false,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": false,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "CnessPrivateSubnet_mumbaiSubnet2": {
+                "id": "CnessPrivateSubnet_mumbaiSubnet2",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2",
+                "children": {
+                  "Subnet": {
+                    "id": "Subnet",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/Subnet",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Subnet",
+                      "aws:cdk:cloudformation:props": {
+                        "availabilityZone": "ap-south-1b",
+                        "cidrBlock": "10.0.4.0/24",
+                        "mapPublicIpOnLaunch": false,
+                        "tags": [
+                          {
+                            "key": "aws-cdk:subnet-name",
+                            "value": "CnessPrivateSubnet_mumbai"
+                          },
+                          {
+                            "key": "aws-cdk:subnet-type",
+                            "value": "Private"
+                          },
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnet",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "Acl": {
+                    "id": "Acl",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/Acl",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": []
+                    }
+                  },
+                  "RouteTable": {
+                    "id": "RouteTable",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/RouteTable",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::RouteTable",
+                      "aws:cdk:cloudformation:props": {
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRouteTable",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "RouteTableAssociation": {
+                    "id": "RouteTableAssociation",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/RouteTableAssociation",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::SubnetRouteTableAssociation",
+                      "aws:cdk:cloudformation:props": {
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTable6E42D1B9"
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnetRouteTableAssociation",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultRoute": {
+                    "id": "DefaultRoute",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet2/DefaultRoute",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Route",
+                      "aws:cdk:cloudformation:props": {
+                        "destinationCidrBlock": "0.0.0.0/0",
+                        "natGatewayId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+                        },
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2RouteTable6E42D1B9"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRoute",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.PrivateSubnet",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": false,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": false,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "CnessPrivateSubnet_mumbaiSubnet3": {
+                "id": "CnessPrivateSubnet_mumbaiSubnet3",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3",
+                "children": {
+                  "Subnet": {
+                    "id": "Subnet",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/Subnet",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Subnet",
+                      "aws:cdk:cloudformation:props": {
+                        "availabilityZone": "ap-south-1c",
+                        "cidrBlock": "10.0.5.0/24",
+                        "mapPublicIpOnLaunch": false,
+                        "tags": [
+                          {
+                            "key": "aws-cdk:subnet-name",
+                            "value": "CnessPrivateSubnet_mumbai"
+                          },
+                          {
+                            "key": "aws-cdk:subnet-type",
+                            "value": "Private"
+                          },
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnet",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "Acl": {
+                    "id": "Acl",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/Acl",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": []
+                    }
+                  },
+                  "RouteTable": {
+                    "id": "RouteTable",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/RouteTable",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::RouteTable",
+                      "aws:cdk:cloudformation:props": {
+                        "tags": [
+                          {
+                            "key": "Name",
+                            "value": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3"
+                          }
+                        ],
+                        "vpcId": {
+                          "Ref": "vpccnessmumbai3929F114"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRouteTable",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "RouteTableAssociation": {
+                    "id": "RouteTableAssociation",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/RouteTableAssociation",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::SubnetRouteTableAssociation",
+                      "aws:cdk:cloudformation:props": {
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTable045EE544"
+                        },
+                        "subnetId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnSubnetRouteTableAssociation",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultRoute": {
+                    "id": "DefaultRoute",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/CnessPrivateSubnet_mumbaiSubnet3/DefaultRoute",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::EC2::Route",
+                      "aws:cdk:cloudformation:props": {
+                        "destinationCidrBlock": "0.0.0.0/0",
+                        "natGatewayId": {
+                          "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1NATGateway2231EAF5"
+                        },
+                        "routeTableId": {
+                          "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3RouteTable045EE544"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.CfnRoute",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.PrivateSubnet",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": false,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {
+                      "availabilityZone": "*",
+                      "vpcId": "*",
+                      "cidrBlock": "*",
+                      "mapPublicIpOnLaunch": false,
+                      "ipv6CidrBlock": "*",
+                      "assignIpv6AddressOnCreation": "*"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "IGW": {
+                "id": "IGW",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/IGW",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::EC2::InternetGateway",
+                  "aws:cdk:cloudformation:props": {
+                    "tags": [
+                      {
+                        "key": "Name",
+                        "value": "mumbai-NetworkStack/vpc_cness_mumbai"
+                      }
+                    ]
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.CfnInternetGateway",
+                  "version": "2.181.1"
+                }
+              },
+              "VPCGW": {
+                "id": "VPCGW",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/VPCGW",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::EC2::VPCGatewayAttachment",
+                  "aws:cdk:cloudformation:props": {
+                    "internetGatewayId": {
+                      "Ref": "vpccnessmumbaiIGW1E53CD00"
+                    },
+                    "vpcId": {
+                      "Ref": "vpccnessmumbai3929F114"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.CfnVPCGatewayAttachment",
+                  "version": "2.181.1"
+                }
+              },
+              "RestrictDefaultSecurityGroupCustomResource": {
+                "id": "RestrictDefaultSecurityGroupCustomResource",
+                "path": "mumbai-NetworkStack/vpc_cness_mumbai/RestrictDefaultSecurityGroupCustomResource",
+                "children": {
+                  "Default": {
+                    "id": "Default",
+                    "path": "mumbai-NetworkStack/vpc_cness_mumbai/RestrictDefaultSecurityGroupCustomResource/Default",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.CfnResource",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CustomResource",
+                  "version": "2.181.1",
+                  "metadata": [
+                    "*"
+                  ]
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ec2.Vpc",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "maxAzs": "*",
+                  "natGateways": "*",
+                  "subnetConfiguration": [
+                    {
+                      "name": "*",
+                      "subnetType": "Public",
+                      "cidrMask": "*"
+                    },
+                    {
+                      "name": "*",
+                      "subnetType": "Private",
+                      "cidrMask": "*"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "Custom::VpcRestrictDefaultSGCustomResourceProvider": {
+            "id": "Custom::VpcRestrictDefaultSGCustomResourceProvider",
+            "path": "mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider",
+            "children": {
+              "Staging": {
+                "id": "Staging",
+                "path": "mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Staging",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.AssetStaging",
+                  "version": "2.181.1"
+                }
+              },
+              "Role": {
+                "id": "Role",
+                "path": "mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.181.1"
+                }
+              },
+              "Handler": {
+                "id": "Handler",
+                "path": "mumbai-NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CustomResourceProviderBase",
+              "version": "2.181.1"
+            }
+          },
+          "PrivateSubnetsParameter_mumbai": {
+            "id": "PrivateSubnetsParameter_mumbai",
+            "path": "mumbai-NetworkStack/PrivateSubnetsParameter_mumbai",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-NetworkStack/PrivateSubnetsParameter_mumbai/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Private Subnet IDs of mumbai",
+                    "name": "/mumbai/cness-network/subnets/private",
+                    "type": "String",
+                    "value": {
+                      "Fn::Join": [
+                        "",
+                        [
+                          {
+                            "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB"
+                          },
+                          ",",
+                          {
+                            "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E"
+                          },
+                          ",",
+                          {
+                            "Ref": "vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982"
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "PublicSubnetsParameter_mumbai": {
+            "id": "PublicSubnetsParameter_mumbai",
+            "path": "mumbai-NetworkStack/PublicSubnetsParameter_mumbai",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-NetworkStack/PublicSubnetsParameter_mumbai/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Public Subnet IDs of mumbai",
+                    "name": "/mumbai/cness-network/subnets/public",
+                    "type": "String",
+                    "value": {
+                      "Fn::Join": [
+                        "",
+                        [
+                          {
+                            "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73"
+                          },
+                          ",",
+                          {
+                            "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51"
+                          },
+                          ",",
+                          {
+                            "Ref": "vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26"
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "VpcIdParameter_mumbai": {
+            "id": "VpcIdParameter_mumbai",
+            "path": "mumbai-NetworkStack/VpcIdParameter_mumbai",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-NetworkStack/VpcIdParameter_mumbai/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "VPC ID of mumbai",
+                    "name": "/mumbai/cness-network/vpc/id",
+                    "type": "String",
+                    "value": {
+                      "Ref": "vpccnessmumbai3929F114"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "VpcIdOutput": {
+            "id": "VpcIdOutput",
+            "path": "mumbai-NetworkStack/VpcIdOutput",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.181.1"
+            }
+          },
+          "CDKMetadata": {
+            "id": "CDKMetadata",
+            "path": "mumbai-NetworkStack/CDKMetadata",
+            "children": {
+              "Default": {
+                "id": "Default",
+                "path": "mumbai-NetworkStack/CDKMetadata/Default",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "Exports": {
+            "id": "Exports",
+            "path": "mumbai-NetworkStack/Exports",
+            "children": {
+              "Output{\"Ref\":\"vpccnessmumbai3929F114\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbai3929F114\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbai3929F114\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C73\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D51\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FB\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982\"}": {
+                "id": "Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982\"}",
+                "path": "mumbai-NetworkStack/Exports/Output{\"Ref\":\"vpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B848982\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "mumbai-NetworkStack/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "mumbai-NetworkStack/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.181.1"
+            }
+          }
+        },
+        "constructInfo": {
+          "fqn": "aws-cdk-lib.Stack",
+          "version": "2.181.1"
+        }
+      },
+      "mumbai-DockerStack-Scratch": {
+        "id": "mumbai-DockerStack-Scratch",
+        "path": "mumbai-DockerStack-Scratch",
+        "children": {
+          "ScratchRepository": {
+            "id": "ScratchRepository",
+            "path": "mumbai-DockerStack-Scratch/ScratchRepository",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-DockerStack-Scratch/ScratchRepository/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::ECR::Repository",
+                  "aws:cdk:cloudformation:props": {
+                    "repositoryName": "mumbai-cness-scratch-repo"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ecr.CfnRepository",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ecr.Repository",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "repositoryName": "*"
+                }
+              ]
+            }
+          },
+          "ScratchRepositoryUri": {
+            "id": "ScratchRepositoryUri",
+            "path": "mumbai-DockerStack-Scratch/ScratchRepositoryUri",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.181.1"
+            }
+          },
+          "CDKMetadata": {
+            "id": "CDKMetadata",
+            "path": "mumbai-DockerStack-Scratch/CDKMetadata",
+            "children": {
+              "Default": {
+                "id": "Default",
+                "path": "mumbai-DockerStack-Scratch/CDKMetadata/Default",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "Exports": {
+            "id": "Exports",
+            "path": "mumbai-DockerStack-Scratch/Exports",
+            "children": {
+              "Output{\"Fn::GetAtt\":[\"ScratchRepository27EB7B04\",\"Arn\"]}": {
+                "id": "Output{\"Fn::GetAtt\":[\"ScratchRepository27EB7B04\",\"Arn\"]}",
+                "path": "mumbai-DockerStack-Scratch/Exports/Output{\"Fn::GetAtt\":[\"ScratchRepository27EB7B04\",\"Arn\"]}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Output{\"Ref\":\"ScratchRepository27EB7B04\"}": {
+                "id": "Output{\"Ref\":\"ScratchRepository27EB7B04\"}",
+                "path": "mumbai-DockerStack-Scratch/Exports/Output{\"Ref\":\"ScratchRepository27EB7B04\"}",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "mumbai-DockerStack-Scratch/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "mumbai-DockerStack-Scratch/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.181.1"
+            }
+          }
+        },
+        "constructInfo": {
+          "fqn": "aws-cdk-lib.Stack",
+          "version": "2.181.1"
+        }
+      },
+      "mumbai-EnvToSSMStack-Scratch": {
+        "id": "mumbai-EnvToSSMStack-Scratch",
+        "path": "mumbai-EnvToSSMStack-Scratch",
+        "children": {
+          "ParameterSERVER_PORT": {
+            "id": "ParameterSERVER_PORT",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterSERVER_PORT",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterSERVER_PORT/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable SERVER_PORT for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/SERVER_PORT",
+                    "type": "String",
+                    "value": "5025"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterSECRET_KEY": {
+            "id": "ParameterSECRET_KEY",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterSECRET_KEY",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterSECRET_KEY/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable SECRET_KEY for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/SECRET_KEY",
+                    "type": "String",
+                    "value": "d9g/yyOslGUuqFLQxa6bWhao9dkRkgPVD7VtVNE8"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterSERVER_MODE": {
+            "id": "ParameterSERVER_MODE",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterSERVER_MODE",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterSERVER_MODE/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable SERVER_MODE for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/SERVER_MODE",
+                    "type": "String",
+                    "value": "UAT"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterECY_ALGO": {
+            "id": "ParameterECY_ALGO",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_ALGO",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_ALGO/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable ECY_ALGO for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/ECY_ALGO",
+                    "type": "String",
+                    "value": "aes-256-cbc"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterECY_KEY": {
+            "id": "ParameterECY_KEY",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_KEY",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_KEY/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable ECY_KEY for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/ECY_KEY",
+                    "type": "String",
+                    "value": "bf3c199c2470cb477d907b1e0917c17b"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterECY_IV": {
+            "id": "ParameterECY_IV",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_IV",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterECY_IV/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable ECY_IV for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/ECY_IV",
+                    "type": "String",
+                    "value": "5183666c72eec9e4"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_ACCESS_KEY_ID": {
+            "id": "ParameterAWS_ACCESS_KEY_ID",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_ACCESS_KEY_ID for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID",
+                    "type": "String",
+                    "value": "AKIAQ4NXPXUJENE2K3MG"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_REGION": {
+            "id": "ParameterAWS_REGION",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_REGION for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_REGION",
+                    "type": "String",
+                    "value": "us-east-1"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterIMAGE_BASE_URL": {
+            "id": "ParameterIMAGE_BASE_URL",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterIMAGE_BASE_URL",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterIMAGE_BASE_URL/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable IMAGE_BASE_URL for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/IMAGE_BASE_URL",
+                    "type": "String",
+                    "value": "https://uat.cness.io/file/"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterMAIL_PASS": {
+            "id": "ParameterMAIL_PASS",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterMAIL_PASS",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterMAIL_PASS/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable MAIL_PASS for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/MAIL_PASS",
+                    "type": "String",
+                    "value": "rxer smor kttq jhxr"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterWEB_LINK": {
+            "id": "ParameterWEB_LINK",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterWEB_LINK",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterWEB_LINK/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable WEB_LINK for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/WEB_LINK",
+                    "type": "String",
+                    "value": "https://uat.cness.io/"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_BUCKET_NAME": {
+            "id": "ParameterAWS_BUCKET_NAME",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_BUCKET_NAME for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_BUCKET_NAME",
+                    "type": "String",
+                    "value": "cness-io-uat"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_BUCKET_NAME_NEW": {
+            "id": "ParameterAWS_BUCKET_NAME_NEW",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME_NEW",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_BUCKET_NAME_NEW/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_BUCKET_NAME_NEW for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_BUCKET_NAME_NEW",
+                    "type": "String",
+                    "value": "cness-io-uat"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_REGION_NEW": {
+            "id": "ParameterAWS_REGION_NEW",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION_NEW",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_REGION_NEW/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_REGION_NEW for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_REGION_NEW",
+                    "type": "String",
+                    "value": "us-east-1"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_ACCESS_KEY_ID_NEW": {
+            "id": "ParameterAWS_ACCESS_KEY_ID_NEW",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID_NEW",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_ACCESS_KEY_ID_NEW/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_ACCESS_KEY_ID_NEW for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID_NEW",
+                    "type": "String",
+                    "value": "AKIAQ4NXPXUJENE2K3MG"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_SECRET_ACCESS_KEY_NEW": {
+            "id": "ParameterAWS_SECRET_ACCESS_KEY_NEW",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY_NEW",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY_NEW/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_SECRET_ACCESS_KEY_NEW for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY_NEW",
+                    "type": "String",
+                    "value": "d9g/yyOslGUuqFLQxa6bWhao9dkRkgPVD7VtVNE8"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterAWS_SECRET_ACCESS_KEY": {
+            "id": "ParameterAWS_SECRET_ACCESS_KEY",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterAWS_SECRET_ACCESS_KEY/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable AWS_SECRET_ACCESS_KEY for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY",
+                    "type": "String",
+                    "value": "d9g/yyOslGUuqFLQxa6bWhao9dkRkgPVD7VtVNE8"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "ParameterMAIL_USER": {
+            "id": "ParameterMAIL_USER",
+            "path": "mumbai-EnvToSSMStack-Scratch/ParameterMAIL_USER",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-EnvToSSMStack-Scratch/ParameterMAIL_USER/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SSM::Parameter",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Environment variable MAIL_USER for Scratch",
+                    "name": "/mumbai/cness-env/Scratch/MAIL_USER",
+                    "type": "String",
+                    "value": "jaydiptestmail@gmail.com"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ssm.CfnParameter",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ssm.StringParameter",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "parameterName": "*",
+                  "stringValue": "*",
+                  "description": "*"
+                }
+              ]
+            }
+          },
+          "SSMUploadStatus": {
+            "id": "SSMUploadStatus",
+            "path": "mumbai-EnvToSSMStack-Scratch/SSMUploadStatus",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.181.1"
+            }
+          },
+          "CDKMetadata": {
+            "id": "CDKMetadata",
+            "path": "mumbai-EnvToSSMStack-Scratch/CDKMetadata",
+            "children": {
+              "Default": {
+                "id": "Default",
+                "path": "mumbai-EnvToSSMStack-Scratch/CDKMetadata/Default",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "mumbai-EnvToSSMStack-Scratch/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "mumbai-EnvToSSMStack-Scratch/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.181.1"
+            }
+          }
+        },
+        "constructInfo": {
+          "fqn": "aws-cdk-lib.Stack",
+          "version": "2.181.1"
+        }
+      },
+      "mumbai-BackendStack-Scratch": {
+        "id": "mumbai-BackendStack-Scratch",
+        "path": "mumbai-BackendStack-Scratch",
+        "children": {
+          "SSM_SERVER_PORT.Parameter": {
+            "id": "SSM_SERVER_PORT.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_SERVER_PORT.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_SERVER_PORT": {
+            "id": "SSM_SERVER_PORT",
+            "path": "mumbai-BackendStack-Scratch/SSM_SERVER_PORT",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_SECRET_KEY.Parameter": {
+            "id": "SSM_SECRET_KEY.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_SECRET_KEY.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_SECRET_KEY": {
+            "id": "SSM_SECRET_KEY",
+            "path": "mumbai-BackendStack-Scratch/SSM_SECRET_KEY",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_ECY_ALGO.Parameter": {
+            "id": "SSM_ECY_ALGO.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_ECY_ALGO.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_ECY_ALGO": {
+            "id": "SSM_ECY_ALGO",
+            "path": "mumbai-BackendStack-Scratch/SSM_ECY_ALGO",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_ECY_KEY.Parameter": {
+            "id": "SSM_ECY_KEY.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_ECY_KEY.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_ECY_KEY": {
+            "id": "SSM_ECY_KEY",
+            "path": "mumbai-BackendStack-Scratch/SSM_ECY_KEY",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_ECY_IV.Parameter": {
+            "id": "SSM_ECY_IV.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_ECY_IV.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_ECY_IV": {
+            "id": "SSM_ECY_IV",
+            "path": "mumbai-BackendStack-Scratch/SSM_ECY_IV",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_BUCKET_NAME.Parameter": {
+            "id": "SSM_AWS_BUCKET_NAME.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_BUCKET_NAME.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_BUCKET_NAME": {
+            "id": "SSM_AWS_BUCKET_NAME",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_BUCKET_NAME",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_BUCKET_NAME_NEW.Parameter": {
+            "id": "SSM_AWS_BUCKET_NAME_NEW.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_BUCKET_NAME_NEW.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_BUCKET_NAME_NEW": {
+            "id": "SSM_AWS_BUCKET_NAME_NEW",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_BUCKET_NAME_NEW",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_REGION_NEW.Parameter": {
+            "id": "SSM_AWS_REGION_NEW.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_REGION_NEW.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_REGION_NEW": {
+            "id": "SSM_AWS_REGION_NEW",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_REGION_NEW",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_ACCESS_KEY_ID_NEW.Parameter": {
+            "id": "SSM_AWS_ACCESS_KEY_ID_NEW.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_ACCESS_KEY_ID_NEW.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_ACCESS_KEY_ID_NEW": {
+            "id": "SSM_AWS_ACCESS_KEY_ID_NEW",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_ACCESS_KEY_ID_NEW",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_SECRET_ACCESS_KEY_NEW.Parameter": {
+            "id": "SSM_AWS_SECRET_ACCESS_KEY_NEW.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_SECRET_ACCESS_KEY_NEW.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_SECRET_ACCESS_KEY_NEW": {
+            "id": "SSM_AWS_SECRET_ACCESS_KEY_NEW",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_SECRET_ACCESS_KEY_NEW",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_ACCESS_KEY_ID.Parameter": {
+            "id": "SSM_AWS_ACCESS_KEY_ID.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_ACCESS_KEY_ID.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_ACCESS_KEY_ID": {
+            "id": "SSM_AWS_ACCESS_KEY_ID",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_ACCESS_KEY_ID",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_AWS_SECRET_ACCESS_KEY.Parameter": {
+            "id": "SSM_AWS_SECRET_ACCESS_KEY.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_SECRET_ACCESS_KEY.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_AWS_SECRET_ACCESS_KEY": {
+            "id": "SSM_AWS_SECRET_ACCESS_KEY",
+            "path": "mumbai-BackendStack-Scratch/SSM_AWS_SECRET_ACCESS_KEY",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_MAIL_USER.Parameter": {
+            "id": "SSM_MAIL_USER.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_MAIL_USER.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_MAIL_USER": {
+            "id": "SSM_MAIL_USER",
+            "path": "mumbai-BackendStack-Scratch/SSM_MAIL_USER",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_MAIL_PASS.Parameter": {
+            "id": "SSM_MAIL_PASS.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_MAIL_PASS.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_MAIL_PASS": {
+            "id": "SSM_MAIL_PASS",
+            "path": "mumbai-BackendStack-Scratch/SSM_MAIL_PASS",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_IMAGE_BASE_URL.Parameter": {
+            "id": "SSM_IMAGE_BASE_URL.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_IMAGE_BASE_URL.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_IMAGE_BASE_URL": {
+            "id": "SSM_IMAGE_BASE_URL",
+            "path": "mumbai-BackendStack-Scratch/SSM_IMAGE_BASE_URL",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SSM_WEB_LINK.Parameter": {
+            "id": "SSM_WEB_LINK.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SSM_WEB_LINK.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SSM_WEB_LINK": {
+            "id": "SSM_WEB_LINK",
+            "path": "mumbai-BackendStack-Scratch/SSM_WEB_LINK",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": {
+            "id": "SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118": {
+            "id": "SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--latest-tag--cness-scratch-repo:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "sg_mumbai_backend_Scratch": {
+            "id": "sg_mumbai_backend_Scratch",
+            "path": "mumbai-BackendStack-Scratch/sg_mumbai_backend_Scratch",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-BackendStack-Scratch/sg_mumbai_backend_Scratch/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::EC2::SecurityGroup",
+                  "aws:cdk:cloudformation:props": {
+                    "groupDescription": "Security group for ECS Fargate tasks for mumbai",
+                    "groupName": "sg_mumbai_backend_Scratch",
+                    "securityGroupEgress": [
+                      {
+                        "cidrIp": "0.0.0.0/0",
+                        "description": "Allow all outbound traffic by default",
+                        "ipProtocol": "-1"
+                      }
+                    ],
+                    "vpcId": {
+                      "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbai3929F1140D320A94"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.CfnSecurityGroup",
+                  "version": "2.181.1"
+                }
+              },
+              "from mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceLBSecurityGroup62F3461B:5025": {
+                "id": "from mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceLBSecurityGroup62F3461B:5025",
+                "path": "mumbai-BackendStack-Scratch/sg_mumbai_backend_Scratch/from mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceLBSecurityGroup62F3461B:5025",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::EC2::SecurityGroupIngress",
+                  "aws:cdk:cloudformation:props": {
+                    "description": "Load balancer to target",
+                    "fromPort": 5025,
+                    "groupId": {
+                      "Fn::GetAtt": [
+                        "sgmumbaibackendScratchA2AF4AD3",
+                        "GroupId"
+                      ]
+                    },
+                    "ipProtocol": "tcp",
+                    "sourceSecurityGroupId": {
+                      "Fn::GetAtt": [
+                        "mumbaiCnessScratchBackendServiceLBSecurityGroupC620BA21",
+                        "GroupId"
+                      ]
+                    },
+                    "toPort": 5025
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.CfnSecurityGroupIngress",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ec2.SecurityGroup",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "securityGroupName": "*",
+                  "vpc": "*",
+                  "allowAllOutbound": true,
+                  "description": "*"
+                },
+                {
+                  "addIngressRule": [
+                    "*",
+                    {},
+                    "*",
+                    false
+                  ]
+                }
+              ]
+            }
+          },
+          "sg_mumbai_alb_Scratch": {
+            "id": "sg_mumbai_alb_Scratch",
+            "path": "mumbai-BackendStack-Scratch/sg_mumbai_alb_Scratch",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-BackendStack-Scratch/sg_mumbai_alb_Scratch/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::EC2::SecurityGroup",
+                  "aws:cdk:cloudformation:props": {
+                    "groupDescription": "Cness ALB Security Group for mumbai",
+                    "groupName": "sg_mumbai_alb_Scratch",
+                    "securityGroupEgress": [
+                      {
+                        "cidrIp": "0.0.0.0/0",
+                        "description": "Allow all outbound traffic by default",
+                        "ipProtocol": "-1"
+                      }
+                    ],
+                    "securityGroupIngress": [
+                      {
+                        "cidrIp": "0.0.0.0/0",
+                        "ipProtocol": "tcp",
+                        "fromPort": 443,
+                        "toPort": 443,
+                        "description": "Allow HTTPS"
+                      },
+                      {
+                        "cidrIp": "0.0.0.0/0",
+                        "ipProtocol": "tcp",
+                        "fromPort": 80,
+                        "toPort": 80,
+                        "description": "Allow HTTP"
+                      }
+                    ],
+                    "vpcId": {
+                      "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbai3929F1140D320A94"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ec2.CfnSecurityGroup",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ec2.SecurityGroup",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "securityGroupName": "*",
+                  "description": "*",
+                  "vpc": "*",
+                  "allowAllOutbound": true
+                },
+                {
+                  "addIngressRule": [
+                    {
+                      "canInlineRule": true,
+                      "connections": "*",
+                      "uniqueId": "*"
+                    },
+                    {},
+                    "*"
+                  ]
+                },
+                {
+                  "addIngressRule": [
+                    {
+                      "canInlineRule": true,
+                      "connections": "*",
+                      "uniqueId": "*"
+                    },
+                    {},
+                    "*"
+                  ]
+                }
+              ]
+            }
+          },
+          "mumbai_Cness_Scratch_Backend_Cluster": {
+            "id": "mumbai_Cness_Scratch_Backend_Cluster",
+            "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Cluster",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Cluster/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::ECS::Cluster",
+                  "aws:cdk:cloudformation:props": {
+                    "clusterName": "mumbai_Cness_Scratch_Backend_Cluster"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ecs.CfnCluster",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ecs.Cluster",
+              "version": "2.181.1",
+              "metadata": [
+                {
+                  "vpc": "*",
+                  "clusterName": "*"
+                }
+              ]
+            }
+          },
+          "BackendTaskDef": {
+            "id": "BackendTaskDef",
+            "path": "mumbai-BackendStack-Scratch/BackendTaskDef",
+            "children": {
+              "TaskRole": {
+                "id": "TaskRole",
+                "path": "mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole",
+                "children": {
+                  "ImportTaskRole": {
+                    "id": "ImportTaskRole",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/ImportTaskRole",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*"
+                      ]
+                    }
+                  },
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                      "aws:cdk:cloudformation:props": {
+                        "assumeRolePolicyDocument": {
+                          "Statement": [
+                            {
+                              "Action": "sts:AssumeRole",
+                              "Effect": "Allow",
+                              "Principal": {
+                                "Service": "ecs-tasks.amazonaws.com"
+                              }
+                            }
+                          ],
+                          "Version": "2012-10-17"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultPolicy": {
+                    "id": "DefaultPolicy",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/DefaultPolicy",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "mumbai-BackendStack-Scratch/BackendTaskDef/TaskRole/DefaultPolicy/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::IAM::Policy",
+                          "aws:cdk:cloudformation:props": {
+                            "policyDocument": {
+                              "Statement": [
+                                {
+                                  "Action": [
+                                    "ssmmessages:CreateControlChannel",
+                                    "ssmmessages:CreateDataChannel",
+                                    "ssmmessages:OpenControlChannel",
+                                    "ssmmessages:OpenDataChannel"
+                                  ],
+                                  "Effect": "Allow",
+                                  "Resource": "*"
+                                }
+                              ],
+                              "Version": "2012-10-17"
+                            },
+                            "policyName": "BackendTaskDefTaskRoleDefaultPolicy2C657A56",
+                            "roles": [
+                              {
+                                "Ref": "BackendTaskDefTaskRoleBA953A3B"
+                              }
+                            ]
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_iam.CfnPolicy",
+                          "version": "2.181.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.Policy",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*",
+                        {
+                          "attachToRole": [
+                            "*"
+                          ]
+                        },
+                        {
+                          "attachToRole": [
+                            "*"
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_iam.Role",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "assumedBy": {
+                        "principalAccount": "*",
+                        "assumeRoleAction": "*"
+                      }
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "attachInlinePolicy": [
+                        "*"
+                      ]
+                    },
+                    {
+                      "attachInlinePolicy": [
+                        "*"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "Resource": {
+                "id": "Resource",
+                "path": "mumbai-BackendStack-Scratch/BackendTaskDef/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::ECS::TaskDefinition",
+                  "aws:cdk:cloudformation:props": {
+                    "containerDefinitions": [
+                      {
+                        "essential": true,
+                        "image": {
+                          "Fn::Join": [
+                            "",
+                            [
+                              {
+                                "Fn::Select": [
+                                  4,
+                                  {
+                                    "Fn::Split": [
+                                      ":",
+                                      {
+                                        "Fn::ImportValue": "mumbai-DockerStack-Scratch:ExportsOutputFnGetAttScratchRepository27EB7B04Arn6D589187"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              ".dkr.ecr.",
+                              {
+                                "Fn::Select": [
+                                  3,
+                                  {
+                                    "Fn::Split": [
+                                      ":",
+                                      {
+                                        "Fn::ImportValue": "mumbai-DockerStack-Scratch:ExportsOutputFnGetAttScratchRepository27EB7B04Arn6D589187"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              ".",
+                              {
+                                "Ref": "AWS::URLSuffix"
+                              },
+                              "/",
+                              {
+                                "Fn::ImportValue": "mumbai-DockerStack-Scratch:ExportsOutputRefScratchRepository27EB7B04AC4C0031"
+                              },
+                              ":",
+                              {
+                                "Ref": "SsmParameterValuemumbailatesttagcnessscratchrepoC96584B6F00A464EAD1953AFF4B05118Parameter"
+                              }
+                            ]
+                          ]
+                        },
+                        "name": "mumbai_BackendContainer_Scratch",
+                        "portMappings": [
+                          {
+                            "containerPort": 5025,
+                            "protocol": "tcp"
+                          }
+                        ],
+                        "logConfiguration": {
+                          "logDriver": "awslogs",
+                          "options": {
+                            "awslogs-group": {
+                              "Ref": "BackendTaskDefmumbaiBackendContainerScratchLogGroupEAC95374"
+                            },
+                            "awslogs-stream-prefix": "mumbai-Scratch-service",
+                            "awslogs-region": "ap-south-1"
+                          }
+                        },
+                        "environment": [
+                          {
+                            "name": "AWS_REGION_NEW",
+                            "value": "us-east-1"
+                          },
+                          {
+                            "name": "AWS_BUCKET_NAME_NEW",
+                            "value": {
+                              "Ref": "SsmParameterValuemumbaicnessenvScratchAWSBUCKETNAMEC96584B6F00A464EAD1953AFF4B05118Parameter"
+                            }
+                          },
+                          {
+                            "name": "AWS_ACCESS_KEY_ID_NEW",
+                            "value": {
+                              "Ref": "SsmParameterValuemumbaicnessenvScratchAWSACCESSKEYIDC96584B6F00A464EAD1953AFF4B05118Parameter"
+                            }
+                          },
+                          {
+                            "name": "AWS_SECRET_ACCESS_KEY_NEW",
+                            "value": {
+                              "Ref": "SsmParameterValuemumbaicnessenvScratchAWSSECRETACCESSKEYC96584B6F00A464EAD1953AFF4B05118Parameter"
+                            }
+                          },
+                          {
+                            "name": "DB_HOST",
+                            "value": "cness-aurora-db-cluster-uat.cluster-ro-cg5gqss8mk3n.us-east-1.rds.amazonaws.com"
+                          }
+                        ],
+                        "secrets": [
+                          {
+                            "name": "SERVER_PORT",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/SERVER_PORT"
+                          },
+                          {
+                            "name": "SECRET_KEY",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/SECRET_KEY"
+                          },
+                          {
+                            "name": "ECY_ALGO",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/ECY_ALGO"
+                          },
+                          {
+                            "name": "ECY_KEY",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/ECY_KEY"
+                          },
+                          {
+                            "name": "ECY_IV",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/ECY_IV"
+                          },
+                          {
+                            "name": "AWS_BUCKET_NAME",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_BUCKET_NAME"
+                          },
+                          {
+                            "name": "AWS_BUCKET_NAME_NEW",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_BUCKET_NAME_NEW"
+                          },
+                          {
+                            "name": "AWS_REGION_NEW",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_REGION_NEW"
+                          },
+                          {
+                            "name": "AWS_ACCESS_KEY_ID_NEW",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID_NEW"
+                          },
+                          {
+                            "name": "AWS_SECRET_ACCESS_KEY_NEW",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY_NEW"
+                          },
+                          {
+                            "name": "AWS_ACCESS_KEY_ID",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID"
+                          },
+                          {
+                            "name": "AWS_SECRET_ACCESS_KEY",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY"
+                          },
+                          {
+                            "name": "MAIL_USER",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/MAIL_USER"
+                          },
+                          {
+                            "name": "MAIL_PASS",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/MAIL_PASS"
+                          },
+                          {
+                            "name": "IMAGE_BASE_URL",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/IMAGE_BASE_URL"
+                          },
+                          {
+                            "name": "WEB_LINK",
+                            "valueFrom": "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/WEB_LINK"
+                          },
+                          {
+                            "name": "DB_PASSWORD",
+                            "valueFrom": "arn:aws:secretsmanager:us-east-1:726030660275:secret:cnessDBAdminLoginInfo-uat-0hOoip:password::"
+                          },
+                          {
+                            "name": "DB_USER",
+                            "valueFrom": "arn:aws:secretsmanager:us-east-1:726030660275:secret:cnessDBAdminLoginInfo-uat-0hOoip:username::"
+                          },
+                          {
+                            "name": "DB_PORT",
+                            "valueFrom": "arn:aws:secretsmanager:us-east-1:726030660275:secret:cnessDBAdminLoginInfo-uat-0hOoip:port::"
+                          },
+                          {
+                            "name": "DB_NAME",
+                            "valueFrom": "arn:aws:secretsmanager:us-east-1:726030660275:secret:cnessDBAdminLoginInfo-uat-0hOoip:username::"
+                          }
+                        ]
+                      }
+                    ],
+                    "cpu": "4096",
+                    "executionRoleArn": {
+                      "Fn::GetAtt": [
+                        "BackendTaskDefExecutionRoleC5A001DB",
+                        "Arn"
+                      ]
+                    },
+                    "family": "mumbaiBackendStackScratchBackendTaskDefD844CAA6",
+                    "memory": "8192",
+                    "networkMode": "awsvpc",
+                    "requiresCompatibilities": [
+                      "FARGATE"
+                    ],
+                    "taskRoleArn": {
+                      "Fn::GetAtt": [
+                        "BackendTaskDefTaskRoleBA953A3B",
+                        "Arn"
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ecs.CfnTaskDefinition",
+                  "version": "2.181.1"
+                }
+              },
+              "mumbai_BackendContainer_Scratch": {
+                "id": "mumbai_BackendContainer_Scratch",
+                "path": "mumbai-BackendStack-Scratch/BackendTaskDef/mumbai_BackendContainer_Scratch",
+                "children": {
+                  "LogGroup": {
+                    "id": "LogGroup",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/mumbai_BackendContainer_Scratch/LogGroup",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "mumbai-BackendStack-Scratch/BackendTaskDef/mumbai_BackendContainer_Scratch/LogGroup/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::Logs::LogGroup",
+                          "aws:cdk:cloudformation:props": {}
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_logs.CfnLogGroup",
+                          "version": "2.181.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_logs.LogGroup",
+                      "version": "2.181.1",
+                      "metadata": [
+                        {
+                          "retention": "*"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ecs.ContainerDefinition",
+                  "version": "2.181.1"
+                }
+              },
+              "ExecutionRole": {
+                "id": "ExecutionRole",
+                "path": "mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole",
+                "children": {
+                  "ImportExecutionRole": {
+                    "id": "ImportExecutionRole",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/ImportExecutionRole",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*"
+                      ]
+                    }
+                  },
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                      "aws:cdk:cloudformation:props": {
+                        "assumeRolePolicyDocument": {
+                          "Statement": [
+                            {
+                              "Action": "sts:AssumeRole",
+                              "Effect": "Allow",
+                              "Principal": {
+                                "Service": "ecs-tasks.amazonaws.com"
+                              }
+                            }
+                          ],
+                          "Version": "2012-10-17"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "DefaultPolicy": {
+                    "id": "DefaultPolicy",
+                    "path": "mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/DefaultPolicy",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "mumbai-BackendStack-Scratch/BackendTaskDef/ExecutionRole/DefaultPolicy/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::IAM::Policy",
+                          "aws:cdk:cloudformation:props": {
+                            "policyDocument": {
+                              "Statement": [
+                                {
+                                  "Action": [
+                                    "ecr:BatchCheckLayerAvailability",
+                                    "ecr:BatchGetImage",
+                                    "ecr:GetDownloadUrlForLayer"
+                                  ],
+                                  "Effect": "Allow",
+                                  "Resource": {
+                                    "Fn::ImportValue": "mumbai-DockerStack-Scratch:ExportsOutputFnGetAttScratchRepository27EB7B04Arn6D589187"
+                                  }
+                                },
+                                {
+                                  "Action": "ecr:GetAuthorizationToken",
+                                  "Effect": "Allow",
+                                  "Resource": "*"
+                                },
+                                {
+                                  "Action": [
+                                    "logs:CreateLogStream",
+                                    "logs:PutLogEvents"
+                                  ],
+                                  "Effect": "Allow",
+                                  "Resource": {
+                                    "Fn::GetAtt": [
+                                      "BackendTaskDefmumbaiBackendContainerScratchLogGroupEAC95374",
+                                      "Arn"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "Action": [
+                                    "ssm:DescribeParameters",
+                                    "ssm:GetParameter",
+                                    "ssm:GetParameterHistory",
+                                    "ssm:GetParameters"
+                                  ],
+                                  "Effect": "Allow",
+                                  "Resource": [
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_ACCESS_KEY_ID_NEW",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_BUCKET_NAME",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_BUCKET_NAME_NEW",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_REGION_NEW",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/AWS_SECRET_ACCESS_KEY_NEW",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/ECY_ALGO",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/ECY_IV",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/ECY_KEY",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/IMAGE_BASE_URL",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/MAIL_PASS",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/MAIL_USER",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/SECRET_KEY",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/SERVER_PORT",
+                                    "arn:aws:ssm:ap-south-1:726030660275:parameter/mumbai/cness-env/Scratch/WEB_LINK"
+                                  ]
+                                },
+                                {
+                                  "Action": [
+                                    "secretsmanager:DescribeSecret",
+                                    "secretsmanager:GetSecretValue"
+                                  ],
+                                  "Effect": "Allow",
+                                  "Resource": "arn:aws:secretsmanager:us-east-1:726030660275:secret:cnessDBAdminLoginInfo-uat-0hOoip"
+                                }
+                              ],
+                              "Version": "2012-10-17"
+                            },
+                            "policyName": "BackendTaskDefExecutionRoleDefaultPolicyAA625660",
+                            "roles": [
+                              {
+                                "Ref": "BackendTaskDefExecutionRoleC5A001DB"
+                              }
+                            ]
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_iam.CfnPolicy",
+                          "version": "2.181.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.Policy",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*",
+                        {
+                          "attachToRole": [
+                            "*"
+                          ]
+                        },
+                        {
+                          "attachToRole": [
+                            "*"
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        },
+                        {
+                          "addStatements": [
+                            {}
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_iam.Role",
+                  "version": "2.181.1",
+                  "metadata": [
+                    {
+                      "assumedBy": {
+                        "principalAccount": "*",
+                        "assumeRoleAction": "*"
+                      },
+                      "roleName": "*"
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "attachInlinePolicy": [
+                        "*"
+                      ]
+                    },
+                    {
+                      "attachInlinePolicy": [
+                        "*"
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    },
+                    {
+                      "addToPrincipalPolicy": [
+                        {}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ecs.FargateTaskDefinition",
+              "version": "2.181.1",
+              "metadata": [
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*",
+                "*"
+              ]
+            }
+          },
+          "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": {
+            "id": "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118": {
+            "id": "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_BUCKET_NAME:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": {
+            "id": "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118": {
+            "id": "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_ACCESS_KEY_ID:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": {
+            "id": "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118": {
+            "id": "SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "path": "mumbai-BackendStack-Scratch/SsmParameterValue:--mumbai--cness-env--Scratch--AWS_SECRET_ACCESS_KEY:C96584B6-F00A-464E-AD19-53AFF4B05118",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "DatabaseSecret": {
+            "id": "DatabaseSecret",
+            "path": "mumbai-BackendStack-Scratch/DatabaseSecret",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "AlbCertificate": {
+            "id": "AlbCertificate",
+            "path": "mumbai-BackendStack-Scratch/AlbCertificate",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.Resource",
+              "version": "2.181.1",
+              "metadata": []
+            }
+          },
+          "mumbai_Cness_Scratch_Backend_Service": {
+            "id": "mumbai_Cness_Scratch_Backend_Service",
+            "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service",
+            "children": {
+              "LB": {
+                "id": "LB",
+                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB",
+                "children": {
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+                      "aws:cdk:cloudformation:props": {
+                        "loadBalancerAttributes": [
+                          {
+                            "key": "deletion_protection.enabled",
+                            "value": "false"
+                          }
+                        ],
+                        "scheme": "internet-facing",
+                        "securityGroups": [
+                          {
+                            "Fn::GetAtt": [
+                              "mumbaiCnessScratchBackendServiceLBSecurityGroupC620BA21",
+                              "GroupId"
+                            ]
+                          }
+                        ],
+                        "subnets": [
+                          {
+                            "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet1SubnetE22B3C7371CCFBC7"
+                          },
+                          {
+                            "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet2Subnet46383D513D163589"
+                          },
+                          {
+                            "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPublicSubnetmumbaiSubnet3Subnet22FFCF26CDD09F07"
+                          }
+                        ],
+                        "type": "application"
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.CfnLoadBalancer",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "SecurityGroup": {
+                    "id": "SecurityGroup",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/SecurityGroup",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/SecurityGroup/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::EC2::SecurityGroup",
+                          "aws:cdk:cloudformation:props": {
+                            "groupDescription": "Automatically created Security Group for ELB mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceLBB1A10C94",
+                            "securityGroupIngress": [
+                              {
+                                "cidrIp": "0.0.0.0/0",
+                                "ipProtocol": "tcp",
+                                "fromPort": 443,
+                                "toPort": 443,
+                                "description": "Allow from anyone on port 443"
+                              },
+                              {
+                                "cidrIp": "0.0.0.0/0",
+                                "ipProtocol": "tcp",
+                                "fromPort": 80,
+                                "toPort": 80,
+                                "description": "Allow from anyone on port 80"
+                              }
+                            ],
+                            "vpcId": {
+                              "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbai3929F1140D320A94"
+                            }
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_ec2.CfnSecurityGroup",
+                          "version": "2.181.1"
+                        }
+                      },
+                      "to mumbaiBackendStackScratchsgmumbaibackendScratch5FB4B329:5025": {
+                        "id": "to mumbaiBackendStackScratchsgmumbaibackendScratch5FB4B329:5025",
+                        "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/SecurityGroup/to mumbaiBackendStackScratchsgmumbaibackendScratch5FB4B329:5025",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::EC2::SecurityGroupEgress",
+                          "aws:cdk:cloudformation:props": {
+                            "description": "Load balancer to target",
+                            "destinationSecurityGroupId": {
+                              "Fn::GetAtt": [
+                                "sgmumbaibackendScratchA2AF4AD3",
+                                "GroupId"
+                              ]
+                            },
+                            "fromPort": 5025,
+                            "groupId": {
+                              "Fn::GetAtt": [
+                                "mumbaiCnessScratchBackendServiceLBSecurityGroupC620BA21",
+                                "GroupId"
+                              ]
+                            },
+                            "ipProtocol": "tcp",
+                            "toPort": 5025
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_ec2.CfnSecurityGroupEgress",
+                          "version": "2.181.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ec2.SecurityGroup",
+                      "version": "2.181.1",
+                      "metadata": [
+                        {
+                          "vpc": "*",
+                          "description": "*",
+                          "allowAllOutbound": false
+                        },
+                        {
+                          "addIngressRule": [
+                            {
+                              "canInlineRule": true,
+                              "connections": "*",
+                              "uniqueId": "*"
+                            },
+                            {},
+                            "*",
+                            false
+                          ]
+                        },
+                        {
+                          "addIngressRule": [
+                            {
+                              "canInlineRule": true,
+                              "connections": "*",
+                              "uniqueId": "*"
+                            },
+                            {},
+                            "*",
+                            false
+                          ]
+                        },
+                        {
+                          "addEgressRule": [
+                            "*",
+                            {},
+                            "*",
+                            true
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "PublicListener": {
+                    "id": "PublicListener",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::ElasticLoadBalancingV2::Listener",
+                          "aws:cdk:cloudformation:props": {
+                            "certificates": [
+                              {
+                                "certificateArn": "arn:aws:acm:ap-south-1:726030660275:certificate/2c2f82dd-01f3-4023-a016-3e1c61ae02bd"
+                              }
+                            ],
+                            "defaultActions": [
+                              {
+                                "type": "forward",
+                                "targetGroupArn": {
+                                  "Ref": "mumbaiCnessScratchBackendServiceLBPublicListenerECSGroupD984C5B8"
+                                }
+                              }
+                            ],
+                            "loadBalancerArn": {
+                              "Ref": "mumbaiCnessScratchBackendServiceLB0F74016E"
+                            },
+                            "port": 443,
+                            "protocol": "HTTPS"
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.CfnListener",
+                          "version": "2.181.1"
+                        }
+                      },
+                      "ECSGroup": {
+                        "id": "ECSGroup",
+                        "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener/ECSGroup",
+                        "children": {
+                          "Resource": {
+                            "id": "Resource",
+                            "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicListener/ECSGroup/Resource",
+                            "attributes": {
+                              "aws:cdk:cloudformation:type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+                              "aws:cdk:cloudformation:props": {
+                                "healthCheckIntervalSeconds": 30,
+                                "healthCheckPath": "/get/welcome",
+                                "healthCheckTimeoutSeconds": 5,
+                                "healthyThresholdCount": 2,
+                                "port": 80,
+                                "protocol": "HTTP",
+                                "targetGroupAttributes": [
+                                  {
+                                    "key": "stickiness.enabled",
+                                    "value": "false"
+                                  }
+                                ],
+                                "targetType": "ip",
+                                "unhealthyThresholdCount": 2,
+                                "vpcId": {
+                                  "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbai3929F1140D320A94"
+                                }
+                              }
+                            },
+                            "constructInfo": {
+                              "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.CfnTargetGroup",
+                              "version": "2.181.1"
+                            }
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationTargetGroup",
+                          "version": "2.181.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationListener",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*",
+                        "*",
+                        "*",
+                        "*",
+                        "*"
+                      ]
+                    }
+                  },
+                  "PublicRedirectListener": {
+                    "id": "PublicRedirectListener",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicRedirectListener",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LB/PublicRedirectListener/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::ElasticLoadBalancingV2::Listener",
+                          "aws:cdk:cloudformation:props": {
+                            "defaultActions": [
+                              {
+                                "type": "redirect",
+                                "redirectConfig": {
+                                  "statusCode": "HTTP_301",
+                                  "port": "443",
+                                  "protocol": "HTTPS"
+                                }
+                              }
+                            ],
+                            "loadBalancerArn": {
+                              "Ref": "mumbaiCnessScratchBackendServiceLB0F74016E"
+                            },
+                            "port": 80,
+                            "protocol": "HTTP"
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.CfnListener",
+                          "version": "2.181.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationListener",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*"
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_elasticloadbalancingv2.ApplicationLoadBalancer",
+                  "version": "2.181.1",
+                  "metadata": [
+                    "*",
+                    "*",
+                    "*"
+                  ]
+                }
+              },
+              "LoadBalancerDNS": {
+                "id": "LoadBalancerDNS",
+                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/LoadBalancerDNS",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "ServiceURL": {
+                "id": "ServiceURL",
+                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/ServiceURL",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnOutput",
+                  "version": "2.181.1"
+                }
+              },
+              "Service": {
+                "id": "Service",
+                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service",
+                "children": {
+                  "Service": {
+                    "id": "Service",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/Service",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::ECS::Service",
+                      "aws:cdk:cloudformation:props": {
+                        "cluster": {
+                          "Ref": "mumbaiCnessScratchBackendCluster23464884"
+                        },
+                        "deploymentConfiguration": {
+                          "maximumPercent": 200,
+                          "minimumHealthyPercent": 0
+                        },
+                        "desiredCount": 1,
+                        "enableEcsManagedTags": false,
+                        "enableExecuteCommand": true,
+                        "healthCheckGracePeriodSeconds": 120,
+                        "launchType": "FARGATE",
+                        "loadBalancers": [
+                          {
+                            "targetGroupArn": {
+                              "Ref": "mumbaiCnessScratchBackendServiceLBPublicListenerECSGroupD984C5B8"
+                            },
+                            "containerName": "mumbai_BackendContainer_Scratch",
+                            "containerPort": 5025
+                          }
+                        ],
+                        "networkConfiguration": {
+                          "awsvpcConfiguration": {
+                            "assignPublicIp": "DISABLED",
+                            "subnets": [
+                              {
+                                "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet1Subnet7A00E3FBC9E9E51C"
+                              },
+                              {
+                                "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet2Subnet17D7BF3E2A94F48E"
+                              },
+                              {
+                                "Fn::ImportValue": "mumbai-NetworkStack:ExportsOutputRefvpccnessmumbaiCnessPrivateSubnetmumbaiSubnet3Subnet5B8489824659E5B4"
+                              }
+                            ],
+                            "securityGroups": [
+                              {
+                                "Fn::GetAtt": [
+                                  "sgmumbaibackendScratchA2AF4AD3",
+                                  "GroupId"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "serviceName": "mumbai_Cness_Scratch_Backend_Service",
+                        "taskDefinition": {
+                          "Ref": "BackendTaskDef6ECE986E"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ecs.CfnService",
+                      "version": "2.181.1"
+                    }
+                  },
+                  "ScalingRole": {
+                    "id": "ScalingRole",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/ScalingRole",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.181.1",
+                      "metadata": [
+                        "*"
+                      ]
+                    }
+                  },
+                  "TaskCount": {
+                    "id": "TaskCount",
+                    "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount",
+                    "children": {
+                      "Target": {
+                        "id": "Target",
+                        "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target",
+                        "children": {
+                          "Resource": {
+                            "id": "Resource",
+                            "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/Resource",
+                            "attributes": {
+                              "aws:cdk:cloudformation:type": "AWS::ApplicationAutoScaling::ScalableTarget",
+                              "aws:cdk:cloudformation:props": {
+                                "maxCapacity": 10,
+                                "minCapacity": 1,
+                                "resourceId": {
+                                  "Fn::Join": [
+                                    "",
+                                    [
+                                      "service/",
+                                      {
+                                        "Ref": "mumbaiCnessScratchBackendCluster23464884"
+                                      },
+                                      "/",
+                                      {
+                                        "Fn::GetAtt": [
+                                          "mumbaiCnessScratchBackendService124F2C1E",
+                                          "Name"
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                },
+                                "roleArn": "arn:aws:iam::726030660275:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService",
+                                "scalableDimension": "ecs:service:DesiredCount",
+                                "serviceNamespace": "ecs"
+                              }
+                            },
+                            "constructInfo": {
+                              "fqn": "aws-cdk-lib.aws_applicationautoscaling.CfnScalableTarget",
+                              "version": "2.181.1"
+                            }
+                          },
+                          "RequestScaling": {
+                            "id": "RequestScaling",
+                            "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/RequestScaling",
+                            "children": {
+                              "Resource": {
+                                "id": "Resource",
+                                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/RequestScaling/Resource",
+                                "attributes": {
+                                  "aws:cdk:cloudformation:type": "AWS::ApplicationAutoScaling::ScalingPolicy",
+                                  "aws:cdk:cloudformation:props": {
+                                    "policyName": "mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceTaskCountTargetRequestScalingEDC732AB",
+                                    "policyType": "TargetTrackingScaling",
+                                    "scalingTargetId": {
+                                      "Ref": "mumbaiCnessScratchBackendServiceTaskCountTargetD5A6F1CF"
+                                    },
+                                    "targetTrackingScalingPolicyConfiguration": {
+                                      "predefinedMetricSpecification": {
+                                        "predefinedMetricType": "ALBRequestCountPerTarget",
+                                        "resourceLabel": {
+                                          "Fn::Join": [
+                                            "",
+                                            [
+                                              {
+                                                "Fn::Select": [
+                                                  1,
+                                                  {
+                                                    "Fn::Split": [
+                                                      "/",
+                                                      {
+                                                        "Ref": "mumbaiCnessScratchBackendServiceLBPublicListener7EA5FD3C"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "/",
+                                              {
+                                                "Fn::Select": [
+                                                  2,
+                                                  {
+                                                    "Fn::Split": [
+                                                      "/",
+                                                      {
+                                                        "Ref": "mumbaiCnessScratchBackendServiceLBPublicListener7EA5FD3C"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "/",
+                                              {
+                                                "Fn::Select": [
+                                                  3,
+                                                  {
+                                                    "Fn::Split": [
+                                                      "/",
+                                                      {
+                                                        "Ref": "mumbaiCnessScratchBackendServiceLBPublicListener7EA5FD3C"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "/",
+                                              {
+                                                "Fn::GetAtt": [
+                                                  "mumbaiCnessScratchBackendServiceLBPublicListenerECSGroupD984C5B8",
+                                                  "TargetGroupFullName"
+                                                ]
+                                              }
+                                            ]
+                                          ]
+                                        }
+                                      },
+                                      "scaleInCooldown": 120,
+                                      "scaleOutCooldown": 30,
+                                      "targetValue": 1000
+                                    }
+                                  }
+                                },
+                                "constructInfo": {
+                                  "fqn": "aws-cdk-lib.aws_applicationautoscaling.CfnScalingPolicy",
+                                  "version": "2.181.1"
+                                }
+                              }
+                            },
+                            "constructInfo": {
+                              "fqn": "aws-cdk-lib.aws_applicationautoscaling.TargetTrackingScalingPolicy",
+                              "version": "2.181.1"
+                            }
+                          },
+                          "CpuScaling": {
+                            "id": "CpuScaling",
+                            "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/CpuScaling",
+                            "children": {
+                              "Resource": {
+                                "id": "Resource",
+                                "path": "mumbai-BackendStack-Scratch/mumbai_Cness_Scratch_Backend_Service/Service/TaskCount/Target/CpuScaling/Resource",
+                                "attributes": {
+                                  "aws:cdk:cloudformation:type": "AWS::ApplicationAutoScaling::ScalingPolicy",
+                                  "aws:cdk:cloudformation:props": {
+                                    "policyName": "mumbaiBackendStackScratchmumbaiCnessScratchBackendServiceTaskCountTargetCpuScaling956A953B",
+                                    "policyType": "TargetTrackingScaling",
+                                    "scalingTargetId": {
+                                      "Ref": "mumbaiCnessScratchBackendServiceTaskCountTargetD5A6F1CF"
+                                    },
+                                    "targetTrackingScalingPolicyConfiguration": {
+                                      "predefinedMetricSpecification": {
+                                        "predefinedMetricType": "ECSServiceAverageCPUUtilization"
+                                      },
+                                      "scaleInCooldown": 120,
+                                      "scaleOutCooldown": 30,
+                                      "targetValue": 60
+                                    }
+                                  }
+                                },
+                                "constructInfo": {
+                                  "fqn": "aws-cdk-lib.aws_applicationautoscaling.CfnScalingPolicy",
+                                  "version": "2.181.1"
+                                }
+                              }
+                            },
+                            "constructInfo": {
+                              "fqn": "aws-cdk-lib.aws_applicationautoscaling.TargetTrackingScalingPolicy",
+                              "version": "2.181.1"
+                            }
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_applicationautoscaling.ScalableTarget",
+                          "version": "2.181.1",
+                          "metadata": [
+                            {
+                              "serviceNamespace": "ecs",
+                              "scalableDimension": "*",
+                              "resourceId": "*",
+                              "role": "*",
+                              "minCapacity": "*",
+                              "maxCapacity": "*"
+                            },
+                            {
+                              "scaleToTrackMetric": [
+                                "*",
+                                {
+                                  "predefinedMetric": "ALBRequestCountPerTarget",
+                                  "resourceLabel": "*",
+                                  "targetValue": "*",
+                                  "policyName": "*",
+                                  "disableScaleIn": "*",
+                                  "scaleInCooldown": "*"
+                                }
+                              ]
+                            },
+                            {
+                              "scaleToTrackMetric": [
+                                "*",
+                                {
+                                  "predefinedMetric": "*",
+                                  "policyName": "*",
+                                  "disableScaleIn": "*",
+                                  "targetValue": "*",
+                                  "scaleInCooldown": "*"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ecs.ScalableTaskCount",
+                      "version": "2.181.1"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ecs.FargateService",
+                  "version": "2.181.1",
+                  "metadata": [
+                    "*"
+                  ]
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_ecs_patterns.ApplicationLoadBalancedFargateService",
+              "version": "2.181.1"
+            }
+          },
+          "mumbaiBackendALBURL": {
+            "id": "mumbaiBackendALBURL",
+            "path": "mumbai-BackendStack-Scratch/mumbaiBackendALBURL",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.181.1"
+            }
+          },
+          "ClusterName": {
+            "id": "ClusterName",
+            "path": "mumbai-BackendStack-Scratch/ClusterName",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.181.1"
+            }
+          },
+          "CDKMetadata": {
+            "id": "CDKMetadata",
+            "path": "mumbai-BackendStack-Scratch/CDKMetadata",
+            "children": {
+              "Default": {
+                "id": "Default",
+                "path": "mumbai-BackendStack-Scratch/CDKMetadata/Default",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.181.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "mumbai-BackendStack-Scratch/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.181.1"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "mumbai-BackendStack-Scratch/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.181.1"
+            }
+          }
+        },
+        "constructInfo": {
+          "fqn": "aws-cdk-lib.Stack",
+          "version": "2.181.1"
+        }
+      },
+      "Tree": {
+        "id": "Tree",
+        "path": "Tree",
+        "constructInfo": {
+          "fqn": "constructs.Construct",
+          "version": "10.4.2"
+        }
+      }
+    },
+    "constructInfo": {
+      "fqn": "aws-cdk-lib.App",
+      "version": "2.181.1"
+    }
+  }
+}

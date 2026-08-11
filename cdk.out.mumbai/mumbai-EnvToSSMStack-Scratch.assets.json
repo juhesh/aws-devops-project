@@ -1,0 +1,20 @@
+{
+  "version": "39.0.0",
+  "files": {
+    "9bdbf37b5e48dbce93adb181602f93a3b0a4acc825332b83ed69d890b63b33e3": {
+      "source": {
+        "path": "mumbai-EnvToSSMStack-Scratch.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "726030660275-ap-south-1": {
+          "bucketName": "cdk-hnb659fds-assets-726030660275-ap-south-1",
+          "objectKey": "9bdbf37b5e48dbce93adb181602f93a3b0a4acc825332b83ed69d890b63b33e3.json",
+          "region": "ap-south-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::726030660275:role/cdk-hnb659fds-file-publishing-role-726030660275-ap-south-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
