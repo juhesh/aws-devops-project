@@ -69,7 +69,7 @@ export class DatabaseStack extends cdk.Stack {
       serverlessV2MinCapacity: 0,
       serverlessV2MaxCapacity: 2,
       backup: {
-        retention: cdk.Duration.days(7),
+        retention: cdk.Duration.days(1),
         preferredWindow: '07:00-07:30',
       },
       cloudwatchLogsExports: ["postgresql"],
