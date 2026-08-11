@@ -1,6 +1,5 @@
 import * as cdk from 'aws-cdk-lib';
 import { NetworkStack } from '../lib/network-stack';
-import { DatabaseStack } from '../lib/database-stack';
 import { BackendStack } from '../lib/backend-stack';
 import { DockerStack } from '../lib/docker-stack';
 import { EnvToSSMStack } from '../lib/env-stack';
@@ -24,12 +23,6 @@ const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_
 
 const networkStack = new NetworkStack(app, `${stagingName}-NetworkStack`, { 
     env,
-    stagingName: stagingName
-});
-
-const databaseStack = new DatabaseStack(app, `${stagingName}-DatabaseStack`, {
-    env,
-    vpc: networkStack.vpc,
     stagingName: stagingName
 });
 
@@ -57,9 +50,6 @@ new BackendStack(app, `${stagingName}-BackendStack-${serviceName}`, {
     env,
     vpc: networkStack.vpc, // Pass the VPC for ECS
     serviceName: serviceName,
-    databaseEndpoint: databaseStack.databaseCluster.clusterEndpoint.hostname, // Pass the RDS endpoint
-    databaseSecretArn: databaseStack.databaseCluster.secret?.secretArn || '', // Pass the RDS secret ARN
-    databaseSecurityGroup: databaseStack.databaseSecurityGroup,
     ecrRepo: selectedRepo,
     stagingName: stagingName,
     ecsDesiredCount,
